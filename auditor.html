@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solaire Online Demo Auditor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <div>
+        <h1>Solaire Online Demo Auditor</h1>
+        <p>
+          Opens all three category pages, clicks every Load More control,
+          tests each available demo, and exports confirmed launch errors.
+        </p>
+      </div>
+      <span id="status-badge" class="badge idle">Idle</span>
+    </header>
+
+    <section class="card controls">
+      
+<div class="control-field">
+        <label for="timeout">Maximum wait per demo</label>
+        <select id="timeout">
+          <option value="25">25 seconds</option>
+          <option value="35" selected>35 seconds</option>
+          <option value="45">45 seconds</option>
+          <option value="60">60 seconds</option>
+        </select>
+      </div>
+
+      <div class="control-field">
+        <label for="inventory-tolerance">Allowed inventory difference</label>
+        <input
+          id="inventory-tolerance"
+          type="number"
+          min="0"
+          max="500"
+          step="1"
+          value="10"
+        >
+        <small class="control-help">
+          Continue auditing when the collected total is within this many games
+          of 3,391.
+        </small>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="keep-tab-visible" type="checkbox" checked>
+        Keep the test tab visible
+      </label>
+
+      <div class="button-row">
+        <button id="start" class="primary" type="button">Start Audit</button>
+        <button id="stop" type="button" disabled>Stop</button>
+        <button id="export-errors" type="button" disabled>Export Errors CSV</button>
+        <button id="export-all" type="button" disabled>Export Full Audit CSV</button>
+        <button id="export-inventory" type="button" disabled>Export Inventory CSV</button>
+        <button id="export-diagnostics" type="button" disabled>Export Diagnostics JSON</button>
+      </div>
+    </section>
+
+
+    <section id="inventory-summary" class="inventory-summary incomplete">
+      <strong>Inventory not collected</strong>
+      <span>Expected: 3,391</span>
+      <span>Allowed difference: 10</span>
+    </section>
+
+    <section class="metrics">
+      <article class="metric">
+        <span>Games found</span>
+        <strong id="metric-found">0</strong>
+      </article>
+      <article class="metric">
+        <span>Tested</span>
+        <strong id="metric-tested">0</strong>
+      </article>
+      <article class="metric">
+        <span>Demo errors</span>
+        <strong id="metric-errors">0</strong>
+      </article>
+      <article class="metric">
+        <span>Working demos</span>
+        <strong id="metric-working">0</strong>
+      </article>
+      <article class="metric">
+        <span>No demo button</span>
+        <strong id="metric-no-demo">0</strong>
+      </article>
+      <article class="metric">
+        <span>Needs review</span>
+        <strong id="metric-review">0</strong>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="progress-header">
+        <strong id="current-step">Ready</strong>
+        <span id="progress-label">0%</span>
+      </div>
+      <progress id="progress" value="0" max="100"></progress>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Confirmed demo errors</h2>
+        <span id="error-count">0 results</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Game</th>
+              <th>Error</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="error-table">
+            <tr>
+              <td colspan="4" class="empty">No confirmed errors yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Activity log</h2>
+        <button id="clear-log" class="small" type="button">Clear</button>
+      </div>
+      <pre id="log" aria-live="polite"></pre>
+    </section>
+
+    <section class="notice">
+      <strong>Keep this dashboard open while the audit is running.</strong>
+      A dedicated test tab will navigate through all categories and games.
+      In Brave, allow the extension on all sites and temporarily disable Shields
+      for the Solaire game domain if provider frames are blocked.
+    </section>
+  </main>
+
+  <script src="auditor.js"></script>
+</body>
+</html>

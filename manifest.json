@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Solaire Online Demo Auditor v2.2",
+  "version": "2.2.0",
+  "description": "Captures Load More network responses, allows a configurable near-complete inventory tolerance, then audits demo launches and exports confirmed errors.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "downloads",
+    "storage",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Solaire Online Demo Auditor",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
